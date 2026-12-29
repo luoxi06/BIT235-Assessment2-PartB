@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete an article | BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('admin')}"></div>
+
+<main class="container">
+
+    <p class="crumb">
+        <a th:href="@{/admin}">Admin Console</a> &rsaquo; <span>Delete an article</span>
+    </p>
+
+    <h1>Delete an Article</h1>
+    <p class="page-intro">Choose the article you want to delete. The next page asks you to confirm
+        before anything is removed.</p>
+
+    <div class="admin-row" th:each="article : ${articles}">
+        <div class="admin-row-main">
+            <h3 th:text="${article.title}">Article title</h3>
+            <p class="meta">
+                <span th:text="${article.category.name}">Category</span>
+                &middot; Created <span th:text="${article.createdText}">1 January 2026</span>
+            </p>
+        </div>
+        <div class="admin-row-actions">
+            <a class="btn btn-danger btn-sm" th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+        </div>
+    </div>
+
+    <p class="empty" th:if="${#lists.isEmpty(articles)}">There are no articles to delete.</p>
+
+    <a class="btn btn-light" th:href="@{/admin}">Back to Admin Console</a>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

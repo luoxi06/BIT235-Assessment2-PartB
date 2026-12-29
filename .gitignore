@@ -1,0 +1,20 @@
+# Huang Chenhang - s1580550
+# BIT235 Assessment 2, Part B - Wiki Application
+# Generated files that should not be submitted or committed.
+
+target/
+*.class
+
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+*.log

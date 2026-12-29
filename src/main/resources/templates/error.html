@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Something went wrong | BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('')}"></div>
+
+<main class="container">
+    <section class="card error-card">
+        <h1 th:text="|Error ${status} - ${error}|">Error 404 - Not Found</h1>
+
+        <p th:if="${message != null and !message.isEmpty()}" th:text="${message}">
+            The page you asked for could not be found.
+        </p>
+
+        <p>Nothing was lost. Use the button below to go back to the home page.</p>
+
+        <a class="btn btn-primary" th:href="@{/}">Back to home</a>
+    </section>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

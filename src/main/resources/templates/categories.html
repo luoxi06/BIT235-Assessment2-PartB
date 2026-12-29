@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categories | BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('categories')}"></div>
+
+<main class="container">
+
+    <h1>Categories</h1>
+    <p class="page-intro">Every article belongs to one category. Open a category to see the articles inside it.</p>
+
+    <div class="card" th:each="category : ${categories}">
+        <h2>
+            <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">History</a>
+        </h2>
+        <p class="meta">
+            <span th:text="${counts[category.id]}">3</span> article(s)
+        </p>
+        <p class="preview" th:text="${category.description}">Category description.</p>
+        <a class="read-more" th:href="@{/categories/{id}(id=${category.id})}">View this category &gt;&gt;</a>
+    </div>
+
+    <p class="empty" th:if="${#lists.isEmpty(categories)}">There are no categories yet.</p>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

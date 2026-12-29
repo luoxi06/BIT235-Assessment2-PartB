@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+    Shared header: logo, navigation and the session box.
+    Every page uses it with:  th:replace="~{fragments :: header('home')}"
+    The parameter is the name of the active navigation link.
+-->
+<header th:fragment="header(active)" class="site-header">
+    <div class="header-inner">
+
+        <div class="session-box">
+            <span th:if="${currentAdmin != null}">
+                Signed in as <strong th:text="${currentAdmin.displayName}">Admin</strong>
+            </span>
+            <form th:if="${currentAdmin != null}" th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="link-button">Logout</button>
+            </form>
+            <a th:if="${currentAdmin == null}" th:href="@{/login}" class="login-link">Login</a>
+        </div>
+
+        <a class="brand" th:href="@{/}">
+            <img th:src="@{/images/wiki-logo.svg}" alt="Wiki logo" width="30" height="30">
+            <span>BIT235 Wiki</span>
+        </a>
+
+        <nav class="main-nav">
+            <a th:href="@{/}" th:classappend="${active == 'home'} ? 'active' : ''">Home</a>
+            <a th:href="@{/articles}" th:classappend="${active == 'articles'} ? 'active' : ''">Articles</a>
+            <a th:href="@{/categories}" th:classappend="${active == 'categories'} ? 'active' : ''">Categories</a>
+            <a th:href="@{/admin}" th:classappend="${active == 'admin'} ? 'active' : ''">Admin</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- Shared footer. The brief asks for the web master's name on every page. -->
+<footer th:fragment="footer" class="site-footer">
+    <p>BIT235 Object Oriented Programming &middot; Assessment 2 Part B &middot; Wiki Application</p>
+    <p>Web master: <strong>Huang Chenhang</strong> (s1580550)</p>
+</footer>
+
+</body>
+</html>

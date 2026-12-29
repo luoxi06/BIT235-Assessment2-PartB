@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage categories | BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('admin')}"></div>
+
+<main class="container">
+
+    <p class="crumb">
+        <a th:href="@{/admin}">Admin Console</a> &rsaquo; <span>Categories</span>
+    </p>
+
+    <h1>Categories</h1>
+
+    <div class="flash" th:if="${param.created != null}">
+        Category created: <strong th:text="${param.created[0]}">Name</strong>
+    </div>
+
+    <div class="toolbar">
+        <a class="btn btn-primary" th:href="@{/admin/categories/new}">Create New Category</a>
+        <a class="btn btn-light" th:href="@{/admin}">Back to Admin Console</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Articles</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="category : ${categories}">
+            <td>
+                <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">History</a>
+            </td>
+            <td th:text="${category.description}">Description</td>
+            <td th:text="${counts[category.id]}">3</td>
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

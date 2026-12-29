@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${article.title} + ' | BIT235 Wiki'">Article | BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('articles')}"></div>
+
+<main class="container">
+
+    <!-- th:text escapes the value, so user written text cannot inject HTML. -->
+    <article class="card article">
+        <h1 th:text="${article.title}">Article title</h1>
+
+        <p class="meta">Created: <span th:text="${article.createdText}">20 March 2023</span></p>
+        <p class="meta">
+            Category:
+            <a th:href="@{/categories/{id}(id=${article.category.id})}"
+               th:text="${article.category.name}">History</a>
+        </p>
+
+        <hr class="rule">
+
+        <div class="article-body" th:text="${article.body}">The text of the article.</div>
+    </article>
+
+    <a class="back-link" th:href="@{/articles}">&larr; Back to all articles</a>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

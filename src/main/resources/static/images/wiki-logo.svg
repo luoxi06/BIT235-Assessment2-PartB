@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BIT235 Wiki logo">
+  <!-- Huang Chenhang - s1580550 - BIT235 Assessment 2 Part B: wiki logo -->
+  <defs>
+    <linearGradient id="logoBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f8fd0"/>
+      <stop offset="1" stop-color="#1a4f7c"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" ry="12" fill="url(#logoBlue)"/>
+  <!-- an open book: the two pages meet in the middle -->
+  <path d="M13 20 C21 17 28 19 32 23 C36 19 43 17 51 20 L51 44 C43 41 36 43 32 47 C28 43 21 41 13 44 Z" fill="#ffffff"/>
+  <line x1="32" y1="23" x2="32" y2="47" stroke="#1a4f7c" stroke-width="2"/>
+  <line x1="18" y1="27" x2="28" y2="28" stroke="#1a4f7c" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="18" y1="32" x2="28" y2="33" stroke="#1a4f7c" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="18" y1="37" x2="26" y2="38" stroke="#1a4f7c" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="46" y1="27" x2="36" y2="28" stroke="#1a4f7c" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="46" y1="32" x2="36" y2="33" stroke="#1a4f7c" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="46" y1="37" x2="38" y2="38" stroke="#1a4f7c" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${editing} ? 'Edit article | BIT235 Wiki' : 'New article | BIT235 Wiki'">New article</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('admin')}"></div>
+
+<main class="container">
+
+    <p class="crumb">
+        <a th:href="@{/admin}">Admin Console</a> &rsaquo;
+        <span th:text="${editing} ? 'Edit article' : 'Create article'">Create article</span>
+    </p>
+
+    <h1 th:text="${editing} ? 'Edit article' : 'Create a new article'">Create a new article</h1>
+
+    <!--
+        The form posts to /admin/articles (create) or /admin/articles/{id} (edit).
+        formAction is set by AdminController. data-confirm makes the JavaScript
+        ask "are you sure?" before the changes are saved.
+    -->
+    <form id="articleForm" th:action="@{${formAction}}" th:object="${articleForm}" method="post"
+          class="form-card" data-validate
+          th:attr="data-confirm=${editing} ? 'Save the changes to this article?' : 'Create this new article?'">
+
+        <p class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}">Error message</p>
+
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" th:field="*{title}" required maxlength="120"
+                   placeholder="For example: The history of Java">
+        </div>
+
+        <div class="form-group">
+            <label for="categoryId">Category</label>
+            <select id="categoryId" th:field="*{categoryId}" required>
+                <option value="">-- choose a category --</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}" th:text="${category.name}">History</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="body">Article text</label>
+            <textarea id="body" th:field="*{body}" rows="10" required minlength="20" maxlength="5000"></textarea>
+        </div>
+
+        <p class="form-error" id="formError"></p>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"
+                    th:text="${editing} ? 'Save changes' : 'Create article'">Create article</button>
+            <a class="btn btn-light" th:href="@{/admin}">Cancel</a>
+        </div>
+    </form>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

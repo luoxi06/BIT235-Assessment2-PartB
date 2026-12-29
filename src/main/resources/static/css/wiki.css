@@ -1,0 +1,520 @@
+/*
+   Huang Chenhang - s1580550
+   BIT235 Assessment 2, Part B - Wiki Application
+
+   One stylesheet for every page: header and navigation, article cards,
+   forms, the admin console and the footer. Plain CSS so it also renders in
+   older browsers.
+*/
+
+/* ---------- page shell ---------------------------------------------------- */
+
+/* Older browsers treat the HTML5 elements as unknown inline tags. */
+header, nav, main, footer, article, section {
+    display: block;
+}
+
+body {
+    margin: 0;
+    background-color: #eef1f5;
+    color: #1c2733;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+a {
+    color: #1f5c99;
+}
+
+h1 {
+    margin: 0 0 14px;
+    font-size: 28px;
+    color: #163a5f;
+}
+
+h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 26px 20px 10px;
+}
+
+.page-intro {
+    margin: -6px 0 18px;
+    color: #526273;
+    max-width: 760px;
+}
+
+.meta {
+    margin: 0 0 10px;
+    color: #5b6b7a;
+    font-size: 13px;
+}
+
+.empty {
+    color: #5b6b7a;
+    font-style: italic;
+}
+
+.crumb {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #5b6b7a;
+}
+
+/* ---------- header and navigation ---------------------------------------- */
+
+.site-header {
+    background-color: #163a5f;
+    border-bottom: 4px solid #2e6ea6;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    overflow: hidden;            /* clears the floated boxes */
+}
+
+.session-box {
+    float: right;
+    padding-top: 9px;
+    font-size: 13px;
+    color: #cfe0ee;
+}
+
+.session-box a {
+    color: #bfe0ff;
+}
+
+.session-box .login-link {
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+.logout-form {
+    display: inline;
+    margin-left: 10px;
+}
+
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #bfe0ff;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.brand {
+    float: left;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand img {
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.brand span {
+    vertical-align: middle;
+}
+
+.main-nav {
+    float: left;
+    margin-left: 30px;
+}
+
+.main-nav a {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 4px;
+    color: #cfe0ee;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.main-nav a:hover {
+    background-color: #1f4d78;
+    color: #ffffff;
+}
+
+.main-nav a.active {
+    background-color: #2e6ea6;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ---------- cards --------------------------------------------------------- */
+
+.card {
+    margin-bottom: 16px;
+    padding: 18px 22px;
+    background-color: #ffffff;
+    border: 1px solid #d9e0e8;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(15, 35, 60, 0.06);
+}
+
+.card h2 a {
+    color: #1f4e79;
+    text-decoration: none;
+}
+
+.card h2 a:hover {
+    text-decoration: underline;
+}
+
+.preview {
+    margin: 0 0 8px;
+    line-height: 1.6;
+}
+
+.read-more {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.rule {
+    margin: 14px 0 18px;
+    border: 0;
+    border-top: 1px solid #dfe6ec;
+}
+
+.article h1 {
+    margin-bottom: 8px;
+}
+
+.article-body {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.error-card {
+    max-width: 640px;
+}
+
+/* ---------- buttons ------------------------------------------------------- */
+
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #2e6ea6;
+    border-color: #255a87;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #255a87;
+}
+
+.btn-light {
+    background-color: #ffffff;
+    border-color: #9fb6c9;
+    color: #1f4e79;
+}
+
+.btn-light:hover {
+    background-color: #eef4fa;
+}
+
+.btn-danger {
+    background-color: #b33636;
+    border-color: #8e2626;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #8e2626;
+}
+
+.btn-sm {
+    padding: 3px 11px;
+    font-size: 12.5px;
+}
+
+.toolbar {
+    margin: 0 0 20px;
+}
+
+.toolbar .btn {
+    margin: 0 8px 8px 0;
+}
+
+/* ---------- forms --------------------------------------------------------- */
+
+.form-card {
+    max-width: 640px;
+    padding: 24px 28px;
+    background-color: #ffffff;
+    border: 1px solid #d9e0e8;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(15, 35, 60, 0.06);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2b38;
+}
+
+.optional {
+    font-weight: 400;
+    color: #6b7a89;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #9fb0c0;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #1c2733;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2e6ea6;
+    box-shadow: 0 0 0 2px rgba(46, 110, 166, 0.2);
+}
+
+.form-actions {
+    margin-top: 18px;
+}
+
+.form-error {
+    display: none;
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    border: 1px solid #e3a5a5;
+    border-radius: 4px;
+    background-color: #fdecea;
+    color: #8a1c1c;
+    font-size: 13.5px;
+}
+
+.form-error.visible {
+    display: block;
+}
+
+.alert {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.alert-error {
+    border: 1px solid #e3a5a5;
+    background-color: #fdecea;
+    color: #8a1c1c;
+}
+
+.alert-info {
+    border: 1px solid #b6d5ef;
+    background-color: #e8f2fb;
+    color: #1c4a75;
+}
+
+.flash {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border: 1px solid #a7d3ab;
+    border-radius: 4px;
+    background-color: #e7f4e8;
+    color: #1e5a24;
+    font-size: 14px;
+}
+
+/* ---------- login / register --------------------------------------------- */
+
+.login-wrap {
+    max-width: 380px;
+    margin: 12px auto 20px;
+}
+
+.login-wrap.wide {
+    max-width: 420px;
+}
+
+.center-title {
+    text-align: center;
+    font-size: 24px;
+}
+
+.login-card {
+    padding: 24px 26px 22px;
+    background-color: #ffffff;
+    border: 2px solid #1c1c1c;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.login-card .form-group {
+    margin-bottom: 16px;
+}
+
+.login-buttons {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.login-buttons .btn {
+    margin: 4px 4px 0;
+}
+
+.hint {
+    margin-top: 14px;
+    text-align: center;
+    color: #5b6b7a;
+    font-size: 13px;
+}
+
+/* ---------- admin console ------------------------------------------------- */
+
+.section-title {
+    margin: 6px 0 12px;
+    font-size: 20px;
+    color: #163a5f;
+}
+
+.admin-row {
+    margin-bottom: 10px;
+    padding: 14px 18px;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #d9e0e8;
+    border-radius: 6px;
+}
+
+.admin-row-main {
+    float: left;
+    max-width: 640px;
+}
+
+.admin-row-main h3 a {
+    color: #1f4e79;
+    text-decoration: none;
+}
+
+.admin-row-actions {
+    float: right;
+    padding-top: 4px;
+}
+
+.admin-row-actions .btn {
+    margin-left: 6px;
+}
+
+.confirm-box {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 26px 30px;
+    background-color: #ffffff;
+    border: 2px solid #1c1c1c;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.confirm-box h1 {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    background-color: #163a5f;
+    color: #ffffff;
+    font-size: 17px;
+    text-align: center;
+}
+
+.confirm-question {
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.confirm-actions {
+    margin-top: 18px;
+}
+
+.confirm-actions .btn {
+    margin-right: 10px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #d9e0e8;
+}
+
+.data-table th,
+.data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #dfe6ec;
+    text-align: left;
+    font-size: 14px;
+}
+
+.data-table th {
+    background-color: #edf2f7;
+    color: #1d3a55;
+}
+
+/* ---------- footer -------------------------------------------------------- */
+
+.site-footer {
+    margin-top: 26px;
+    padding: 18px 0 30px;
+    border-top: 1px solid #d7dee6;
+    color: #5b6b7a;
+    font-size: 12.5px;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 2px 0;
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create a category | BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('admin')}"></div>
+
+<main class="container">
+
+    <p class="crumb">
+        <a th:href="@{/admin}">Admin Console</a> &rsaquo; <span>Create a category</span>
+    </p>
+
+    <h1>Create a new category</h1>
+    <p class="page-intro">Every article belongs to one category. New categories are listed on the
+        Categories page straight away.</p>
+
+    <form id="categoryForm" th:action="@{/admin/categories}" th:object="${categoryForm}" method="post"
+          class="form-card" data-validate data-confirm="Save this new category?">
+
+        <p class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}">Error message</p>
+
+        <div class="form-group">
+            <label for="name">Category name</label>
+            <input type="text" id="name" th:field="*{name}" required minlength="2" maxlength="40"
+                   placeholder="For example: Science">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea id="description" th:field="*{description}" rows="4" maxlength="200"></textarea>
+        </div>
+
+        <p class="form-error" id="formError"></p>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create category</button>
+            <a class="btn btn-light" th:href="@{/admin}">Cancel</a>
+        </div>
+    </form>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

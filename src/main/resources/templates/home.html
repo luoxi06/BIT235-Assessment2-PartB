@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Name: Huang Chenhang -->
+<!-- Student ID: s1580550 -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | BIT235 Wiki</title>
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: header('home')}"></div>
+
+<main class="container">
+
+    <h1>Recent Articles</h1>
+    <p class="page-intro">The newest pages in the wiki. Each preview shows the first
+        characters of the article; press Read more to open the whole page.</p>
+
+    <!-- One card per article. article.preview is the first 140 characters. -->
+    <article class="card" th:each="article : ${articles}">
+        <h2>
+            <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+        </h2>
+        <p class="meta">
+            Created <span th:text="${article.createdText}">1 January 2026</span>
+            &middot; <span th:text="${article.category.name}">Category</span>
+        </p>
+        <p class="preview" th:text="${article.preview}">Short preview of the article text.</p>
+        <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more &gt;&gt;</a>
+    </article>
+
+    <p class="empty" th:if="${#lists.isEmpty(articles)}">There are no articles yet.</p>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+<script th:src="@{/js/validation.js}"></script>
+</body>
+</html>
