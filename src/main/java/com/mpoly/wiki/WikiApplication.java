@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * Starting point of the BIT235 wiki application (Assessment 2, Part B).
- * Running main() starts the embedded Tomcat server on port 8080 and creates
+ * Running main() starts the embedded Tomcat server on port 8081 and creates
  * every controller, service and repository bean in this package.
  */
 @SpringBootApplication

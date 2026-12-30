@@ -9,21 +9,23 @@ a signed-in administrator can create, edit and delete articles and create catego
 
 ## How to run
 
+The application listens on port **8081** (set in `application.properties`), because Steam
+keeps port 8080 busy on this computer.
+
+**From VS Code:** open `src/main/java/com/mpoly/wiki/WikiApplication.java` and press the
+**Run** link above `main`, or open the terminal and type:
+
+```bash
+java -jar target/bit235-wiki-2.0.0.jar
+```
+
+**With Maven:**
+
 ```bash
 mvn spring-boot:run
 ```
 
-or
-
-```bash
-mvn clean package
-java -jar target/bit235-wiki-2.0.0.jar
-```
-
-Then open <http://localhost:8080>.
-
-> On this computer Steam keeps port 8080 busy, so run it on 8081 instead:
-> `java -jar target/bit235-wiki-2.0.0.jar --server.port=8081`
+Then open <http://localhost:8081>.
 
 ## Accounts
 
